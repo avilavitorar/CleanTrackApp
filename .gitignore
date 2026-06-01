@@ -1,0 +1,45 @@
+## Visual Studio
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.userosscache
+*.sln.docstates
+.vsidx/
+
+## .NET Core
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## MAUI / Xamarin
+[Tt]emp/
+[Ll]og/
+Generated\ Files/
+.ca/
+
+## Mobile Specific
+*.apk
+*.aab
+*.ipa
+*.appx
+*.msix
+*.msixbundle
+*.appxbundle
+
+## OS generated files
+.DS_Store
+Thumbs.db
+
+## User-specific files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+## Visual Studio Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json

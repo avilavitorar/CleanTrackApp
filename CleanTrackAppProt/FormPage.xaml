@@ -1,0 +1,240 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:zxing="clr-namespace:ZXing.Net.Maui.Controls;assembly=ZXing.Net.Maui.Controls"
+             x:Class="CleanTrackAppProt.FormPage"
+             Title="Clean Track Scanner Piratão"
+             BackgroundColor="#F2F2F7">
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="24" Spacing="16">
+
+                <!-- Header -->
+                <Label Text="Tesi CleanTrack App"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="#1C1C1E"
+                       HorizontalOptions="Center"
+                       Margin="0,0,0,4" />
+
+                <!-- Input Field + Scan Button -->
+                <Border StrokeShape="RoundRectangle 10"
+                        BackgroundColor="White"
+                        Stroke="#D1D1D6"
+                        StrokeThickness="1"
+                        Padding="4">
+                    <Grid ColumnDefinitions="*, Auto" ColumnSpacing="8">
+                        <Entry x:Name="InputBarcode"
+                               Placeholder="Digite o barcode..."
+                               FontSize="16"
+                               VerticalOptions="Center"
+                               Margin="12,0,0,0"
+                               BackgroundColor="Transparent"
+                               Completed="OnBarcodeCompleted" />
+
+                        <Button Grid.Column="1"
+                                Text="📷"
+                                BackgroundColor="#007AFF"
+                                TextColor="White"
+                                FontSize="18"
+                                WidthRequest="48"
+                                HeightRequest="48"
+                                CornerRadius="24"
+                                Padding="0"
+                                Clicked="OnCameraClicked" />
+                    </Grid>
+                </Border>
+
+
+
+                <!-- Card 1: Operador -->
+                <Border x:Name="FrameOperador"
+                        StrokeShape="RoundRectangle 12"
+                        BackgroundColor="White"
+                        Stroke="#D1D1D6"
+                        StrokeThickness="1"
+                        Padding="16">
+                    <Grid ColumnDefinitions="Auto, *" ColumnSpacing="12">
+                        <Frame WidthRequest="40" HeightRequest="40"
+                               CornerRadius="20" BackgroundColor="#F2F2F7"
+                               BorderColor="Transparent" Padding="0"
+                               HasShadow="False">
+                            <Label Text="👤" FontSize="18"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
+                        </Frame>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                            <Label Text="Operador" FontSize="12" TextColor="#8E8E93" />
+                            <Label x:Name="LblOperador" Text="—"
+                                   FontSize="16" FontAttributes="Bold"
+                                   TextColor="#1C1C1E" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Card 2: Dispositivo -->
+                <Border x:Name="FrameDispositivo"
+                        StrokeShape="RoundRectangle 12"
+                        BackgroundColor="White"
+                        Stroke="#D1D1D6"
+                        StrokeThickness="1"
+                        Padding="16">
+                    <Grid ColumnDefinitions="Auto, *" ColumnSpacing="12">
+                        <Frame WidthRequest="40" HeightRequest="40"
+                               CornerRadius="20" BackgroundColor="#F2F2F7"
+                               BorderColor="Transparent" Padding="0"
+                               HasShadow="False">
+                            <Label Text="📱" FontSize="18"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
+                        </Frame>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                            <Label Text="Dispositivo" FontSize="12" TextColor="#8E8E93" />
+                            <Label x:Name="LblDispositivo" Text="—"
+                                   FontSize="16" FontAttributes="Bold"
+                                   TextColor="#1C1C1E" />
+                            <Label x:Name="LblStatusAtual" Text=""
+                                   FontSize="12" TextColor="#007AFF" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Card 3: Operação -->
+                <Border x:Name="FrameOperacao"
+                        StrokeShape="RoundRectangle 12"
+                        BackgroundColor="White"
+                        Stroke="#D1D1D6"
+                        StrokeThickness="1"
+                        Padding="16">
+                    <Grid ColumnDefinitions="Auto, *" ColumnSpacing="12">
+                        <Frame WidthRequest="40" HeightRequest="40"
+                               CornerRadius="20" BackgroundColor="#F2F2F7"
+                               BorderColor="Transparent" Padding="0"
+                               HasShadow="False">
+                            <Label Text="⚙️" FontSize="18"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
+                        </Frame>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                            <Label Text="Operação" FontSize="12" TextColor="#8E8E93" />
+                            <Label x:Name="LblOperacao" Text="—"
+                                   FontSize="16" FontAttributes="Bold"
+                                   TextColor="#1C1C1E" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <Border x:Name="FrameResultadoContainer"
+                        StrokeShape="RoundRectangle 12"
+                        Stroke="#E5E5E5"
+                        StrokeThickness="0"
+                        Padding="0"
+                        HeightRequest="120"
+                        BackgroundColor="Transparent"
+                        IsVisible="False">
+                    <Grid>
+                        <!-- 🟢 Circular Timer -->
+                        <Grid x:Name="TimerContainer"
+                              IsVisible="False"
+                              HorizontalOptions="Center"
+                              VerticalOptions="Center">
+                            <Frame x:Name="CircleTimer"
+                                   WidthRequest="88"
+                                   HeightRequest="88"
+                                   CornerRadius="44"
+                                   BackgroundColor="#F0F0F0"
+                                   BorderColor="#E0E0E0"
+                                   Padding="0"
+                                   HasShadow="False"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center">
+                                <Grid>
+                                    <!-- Circular pulse overlay -->
+                                    <Frame x:Name="PulseRing"
+                                           WidthRequest="88"
+                                           HeightRequest="88"
+                                           CornerRadius="44"
+                                           BackgroundColor="Transparent"
+                                           BorderColor="#007AFF"
+                                           Padding="0"
+                                           HasShadow="False"
+                                           IsVisible="False"
+                                           Opacity="0.3" />
+
+                                    <Label x:Name="LblContador"
+                                           Text="⏱ 10"
+                                           FontSize="28"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"
+                                           FontAttributes="Bold"
+                                           TextColor="#1C1C1E" />
+                                </Grid>
+                            </Frame>
+                        </Grid>
+
+                        <!-- ✅ Success/Error Message -->
+                        <Frame x:Name="FrameResultado"
+               IsVisible="False"
+               CornerRadius="12"
+               BackgroundColor="#34C759"
+               Padding="16"
+               HasShadow="False"
+               HorizontalOptions="FillAndExpand"
+               VerticalOptions="FillAndExpand"
+               Margin="0">
+                            <ScrollView>
+                                <Label x:Name="LblMensagemResultado"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       HorizontalTextAlignment="Center"
+                       TextColor="White"
+                       FontAttributes="Bold"
+                       FontSize="16"
+                       LineBreakMode="WordWrap" />
+                            </ScrollView>
+                        </Frame>
+                    </Grid>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Camera Overlay -->
+        <Grid x:Name="CameraOverlay"
+              IsVisible="False"
+              BackgroundColor="Black">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <zxing:CameraBarcodeReaderView
+                x:Name="barcodeReader"
+                IsDetecting="False"
+                BarcodesDetected="OnBarcodesDetected" />
+
+            <Frame WidthRequest="260"
+                   HeightRequest="160"
+                   CornerRadius="16"
+                   BackgroundColor="Transparent"
+                   BorderColor="White"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   HasShadow="False"
+                   Opacity="0.6" />
+
+            <Button Grid.Row="1"
+                    Text="Cancelar / Voltar"
+                    Margin="30,0,30,40"
+                    Padding="0,14"
+                    BackgroundColor="#FF3B30"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    CornerRadius="12"
+                    Clicked="OnCloseCameraClicked" />
+        </Grid>
+
+    </Grid>
+</ContentPage>
